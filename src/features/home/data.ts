@@ -12,6 +12,7 @@ export const FEATURES: Feature[] = [
     icon: "📚",
     title: "Phrase library",
     description: "Use, add and search ready-made phrases",
+    route: "/phrases",
   },
   {
     id: "scenarios",
@@ -44,12 +45,5 @@ export const FEATURES: Feature[] = [
     title: "Settings",
     description: "Text size, language, alerts and account",
     route: "/settings",
-  },
-  {
-    id: "phrases",
-    icon: "📚",
-    title: "Phrase library",
-    description: "Use, add and search ready-made phrases",
-    route: "/phrases",
   },
 ];

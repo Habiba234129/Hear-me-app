@@ -19,6 +19,7 @@ export const FEATURES: Feature[] = [
     icon: "🍽️",
     title: "Situation scenarios",
     description: "Phrases for the doctor, restaurant, transport…",
+    route: "/scenarios",
   },
   {
     id: "alert-profiles",

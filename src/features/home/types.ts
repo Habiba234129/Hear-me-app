@@ -8,5 +8,6 @@ export type Feature = {
     | "/settings"
     | "/phrases"
     | "/scenarios"
-    | "/translation";
+    | "/translation"
+    | "/communication";
 };

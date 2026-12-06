@@ -6,6 +6,7 @@ export const FEATURES: Feature[] = [
     icon: "💬",
     title: "Communication",
     description: "Type a message and show it in large text",
+    route: "/communication",
   },
   {
     id: "phrases",

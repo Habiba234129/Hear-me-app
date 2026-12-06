@@ -39,6 +39,7 @@ export const FEATURES: Feature[] = [
     icon: "🌐",
     title: "Translation",
     description: "Translate your messages into another language",
+    route: "/translation",
   },
   {
     id: "settings",

@@ -1,4 +1,4 @@
-const MODEL = "gemini-2.5-flash"; // replace with the Flash model name shown in AI Studio
+const MODEL = "gemini-3.5-flash-lite";
 const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const TIMEOUT_MS = 15000;
 

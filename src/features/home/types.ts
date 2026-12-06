@@ -3,5 +3,10 @@ export type Feature = {
   icon: string;
   title: string;
   description: string;
-  route?: "/alert-profiles" | "/settings" | "/phrases" | "/scenarios";
+  route?:
+    | "/alert-profiles"
+    | "/settings"
+    | "/phrases"
+    | "/scenarios"
+    | "/translation";
 };

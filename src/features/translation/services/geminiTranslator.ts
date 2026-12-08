@@ -1,4 +1,5 @@
 const MODEL = "gemini-3.5-flash-lite";
+export const PROMPT_VERSION = 2;
 const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const TIMEOUT_MS = 15000;
 
@@ -27,11 +28,12 @@ export async function translateWithGemini(
         systemInstruction: {
           parts: [
             {
-              text: `Translate the user's text into ${targetLanguageName}. Reply with the translation only, no explanations.`,
+              text: `Translate the user's text into ${targetLanguageName}. The text is a short message from a deaf or hard-of-hearing person speaking to someone. Reply with exactly one natural translation and nothing else: no alternatives, no slashes, no notes.`,
             },
           ],
         },
         contents: [{ parts: [{ text }] }],
+        generationConfig: { temperature: 0 },
       }),
     });
 
@@ -44,9 +46,8 @@ export async function translateWithGemini(
       throw new TranslationError("Translation was refused. Check the API key.");
     }
     if (!response.ok) {
-      throw new TranslationError(
-        "The translation service had a problem. Please try again.",
-      );
+      console.log("GEMINI STATUS:", response.status);
+      console.log("GEMINI BODY:", await response.clone().text());
     }
 
     const data = await response.json();

@@ -7,6 +7,7 @@ import {
     saveTranslation,
 } from "../repositories/translationCacheRepository";
 import {
+    PROMPT_VERSION,
     TranslationError,
     translateWithGemini,
 } from "../services/geminiTranslator";
@@ -38,14 +39,14 @@ export function useTranslationViewModel() {
     }
 
     const source = text.trim();
+    const cacheLang = `${language.code}-v${PROMPT_VERSION}`;
     setLoading(true);
     setError(null);
     setResult("");
 
-    // Cache problems must never block translating, so they are handled separately.
     let cached: string | null = null;
     try {
-      cached = await getCachedTranslation(source, language.code);
+      cached = await getCachedTranslation(source, cacheLang);
     } catch {
       cached = null;
     }

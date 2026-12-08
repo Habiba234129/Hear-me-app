@@ -9,5 +9,6 @@ export type Feature = {
     | "/phrases"
     | "/scenarios"
     | "/translation"
-    | "/communication";
+    | "/communication"
+    | "/speech-to-text";
 };

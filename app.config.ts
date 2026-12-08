@@ -9,4 +9,10 @@ export default <ExpoConfig>{
   slug: 'hear-me',
   ios: { bundleIdentifier: production ? 'com.hearme.app' : `com.hearme.app.${variant}` },
   android: { package: production ? 'com.hearme.app' : `com.hearme.app.${variant}` },
+  plugins: [
+    [
+      'expo-audio',
+      { microphonePermission: 'Hear Me uses the microphone to detect loud sounds and to turn speech into text.' },
+    ],
+  ],
 };

@@ -1,11 +1,11 @@
 import {
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    View,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 
 import AppButton from "@/components/ui/AppButton";
@@ -17,9 +17,7 @@ import { useCommunicationViewModel } from "../viewmodels/useCommunicationViewMod
 export default function CommunicationScreen() {
   const vm = useCommunicationViewModel();
 
-  // Full-screen mode: the other person reads the message.
   if (vm.showing) {
-    // Reply mode: the other person types, you read it.
     if (vm.replying) {
       return (
         <KeyboardAvoidingView

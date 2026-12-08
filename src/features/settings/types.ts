@@ -3,3 +3,11 @@ export type TextSizeOption = {
   label: string;
   className: string;
 };
+
+export type AppSettings = {
+  textSize: string;
+  highContrast: boolean;
+  targetLanguage: string;
+  vibrationOn: boolean;
+  flashOn: boolean;
+};

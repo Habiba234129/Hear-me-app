@@ -1,111 +1,73 @@
-import { useState } from 'react';
+import { router } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 
 import AppButton from '@/components/ui/AppButton';
-import Card from '@/components/ui/Card';
 import Header from '@/components/ui/Header';
-import SegmentedControl from '@/components/ui/SegmentedControl';
-import ToggleRow from '@/components/ui/ToggleRow';
 
-import FlashColorPicker from '../components/FlashColorPicker';
-import ProfileChips from '../components/ProfileChips';
-import { PROFILES, SENSITIVITIES, SOUNDS } from '../data';
+import ProfileCard from '../components/ProfileCard';
+import { useAlertProfilesViewModel } from '../viewmodels/useAlertProfilesViewModel';
 
 export default function AlertProfilesScreen() {
-  const [activeId, setActiveId] = useState(PROFILES[0].id);
-  const [sounds, setSounds] = useState(PROFILES[0].sounds);
-  const [flashColor, setFlashColor] = useState(PROFILES[0].flashColor);
-  const [vibrate, setVibrate] = useState(PROFILES[0].vibrate);
-  const [sensitivity, setSensitivity] = useState(PROFILES[0].sensitivity);
-  const [monitoring, setMonitoring] = useState(false);
-
-  function selectProfile(id: string) {
-    const profile = PROFILES.find((p) => p.id === id);
-    if (!profile) return;
-    setActiveId(profile.id);
-    setSounds(profile.sounds);
-    setFlashColor(profile.flashColor);
-    setVibrate(profile.vibrate);
-    setSensitivity(profile.sensitivity);
-  }
-
-  function toggleSound(id: string) {
-    setSounds((current) => (current.includes(id) ? current.filter((s) => s !== id) : [...current, id]));
-  }
+  const vm = useAlertProfilesViewModel();
 
   return (
     <View className="flex-1 bg-sun">
       <Header title="Alert profiles" showBack />
       <ScrollView className="flex-1">
         <View className="gap-5 px-4 py-6">
-          <View
-            className={`flex-row items-center gap-3 rounded-2xl p-4 ${monitoring ? 'bg-leaf' : 'border border-line bg-card'}`}>
-            <View className={`rounded-full p-1.5 ${monitoring ? 'bg-primary' : 'bg-muted'}`} />
-            <View className="flex-1">
-              <Text className="text-base font-bold text-ink">
-                {monitoring ? 'Listening for sounds…' : 'Monitoring is off'}
-              </Text>
-              <Text className="text-sm text-muted">🎙️ Microphone permission is needed to listen</Text>
+          {vm.message ? (
+            <View className="rounded-2xl border border-red-700 bg-red-100 p-4">
+              <Text className="text-base font-bold text-red-800">{vm.message}</Text>
             </View>
+          ) : null}
+
+          <View className="gap-1 rounded-2xl bg-leaf p-4">
+            <Text className="text-base font-bold text-ink">
+              {vm.activeProfile ? `Active profile: ${vm.activeProfile.label}` : 'No active profile'}
+            </Text>
+            <Text className="text-sm text-ink">
+              The active profile decides how loud a sound must be and how the phone alerts you.
+            </Text>
           </View>
 
-          <View className="gap-2">
-            <Text className="px-1 text-sm font-bold text-muted">Profile</Text>
-            <ProfileChips profiles={PROFILES} activeId={activeId} onSelect={selectProfile} />
-          </View>
+          <AppButton
+            title="Start sound monitoring"
+            icon="▶️"
+            variant="accent"
+            onPress={() => router.push('/sound-monitor')}
+          />
 
-          <Card title="Alert me for">
-            {SOUNDS.map((sound) => (
-              <ToggleRow
-                key={sound.id}
-                icon={sound.icon}
-                label={sound.label}
-                on={sounds.includes(sound.id)}
-                onToggle={() => toggleSound(sound.id)}
-              />
-            ))}
-          </Card>
+          {vm.loading ? <Text className="text-center text-base text-muted">Loading profiles…</Text> : null}
 
-          <Card title="How to alert me">
-            <View className="gap-3 p-4">
-              <Text className="text-base font-bold text-ink">⚡ Screen flash colour</Text>
-              <FlashColorPicker value={flashColor} onChange={setFlashColor} />
-            </View>
-            <ToggleRow
-              icon="📳"
-              label="Vibrate"
-              description="Phone vibrates with every alert"
-              on={vibrate}
-              onToggle={() => setVibrate(!vibrate)}
-            />
-          </Card>
-
-          <Card title="Sensitivity">
-            <View className="gap-2 p-4">
-              <SegmentedControl options={SENSITIVITIES} value={sensitivity} onChange={setSensitivity} />
-              <Text className="text-sm text-muted">
-                Higher sensitivity picks up quieter sounds but may alert more often.
+          {!vm.loading && vm.profiles.length === 0 && !vm.message ? (
+            <View className="items-center gap-2 rounded-2xl border border-dashed border-line bg-card p-6">
+              <Text className="text-4xl">🔔</Text>
+              <Text className="text-lg font-bold text-ink">No alert profiles yet</Text>
+              <Text className="text-center text-base text-muted">
+                Create a profile to choose the loudness threshold, flash colour and vibration.
               </Text>
             </View>
-          </Card>
+          ) : null}
 
-          <View className="gap-3">
-            <AppButton
-              title={monitoring ? 'Stop monitoring' : 'Start monitoring'}
-              icon={monitoring ? '⏹️' : '▶️'}
-              variant={monitoring ? 'primary' : 'accent'}
-              onPress={() => setMonitoring(!monitoring)}
+          {vm.profiles.map((profile) => (
+            <ProfileCard
+              key={profile.id}
+              profile={profile}
+              onActivate={() => vm.activate(profile.id)}
+              onEdit={() => router.push(`/alert-profiles/form?id=${profile.id}`)}
+              confirming={vm.deletingId === profile.id}
+              onDelete={() => vm.askDelete(profile.id)}
+              onCancelDelete={vm.cancelDelete}
+              onConfirmDelete={() => vm.remove(profile.id)}
             />
-            <AppButton title="New profile" icon="＋" variant="outline" />
-            <View className="flex-row gap-3">
-              <View className="flex-1">
-                <AppButton title="Edit" icon="✏️" variant="outline" />
-              </View>
-              <View className="flex-1">
-                <AppButton title="Delete" icon="🗑️" variant="outline" />
-              </View>
-            </View>
-          </View>
+          ))}
+
+          <AppButton
+            title="New profile"
+            icon="＋"
+            variant="outline"
+            onPress={() => router.push('/alert-profiles/form')}
+          />
         </View>
       </ScrollView>
     </View>

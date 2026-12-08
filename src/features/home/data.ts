@@ -34,6 +34,7 @@ export const FEATURES: Feature[] = [
     icon: "🎤",
     title: "Speech to text",
     description: "See what the other person is saying, live",
+    route: "/speech-to-text",
   },
   {
     id: "translation",
@@ -46,7 +47,7 @@ export const FEATURES: Feature[] = [
     id: "settings",
     icon: "⚙️",
     title: "Settings",
-    description: "Text size, language, alerts and account",
+    description: "Text size, language and alerts",
     route: "/settings",
   },
 ];
